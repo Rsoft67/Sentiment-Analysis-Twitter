@@ -1,23 +1,22 @@
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1csB3BvnNxlPK8c1c3SEgGipG3ZHlvNFk?usp=sharing)
+# Tweet sentiment: word list or trained model?
 
-[Click here to view the Project Report (PDF)](./RapportProjetSentiment.pdf)
+Compares two ways of telling whether a tweet is positive or negative, on 10,278 labelled tweets from Kaggle.
 
-# Real-Time Twitter Sentiment Analysis
+| Method | Weighted F1 |
+|---|---|
+| VADER (word list, no training) | 0.87 |
+| Logistic regression (trained on labelled tweets) | 0.97 |
 
+The trained model is clearly better. VADER needs no training, so it was used for the last part: tweets are read from the
+file in small batches, as if they were arriving live, and a chart follows the mood over time.
 
-This project focuses on **real-time sentiment analysis of tweets** using a dataset sourced from **Kaggle**.  
-The main goal is to compare the performance of two different sentiment analysis approaches:
+**Skills shown:** PySpark, text cleaning, NLP, model comparison.
 
-1. **VADER (Valence Aware Dictionary for Sentiment Reasoning)** – a rule-based and lexicon-driven method.  
-2. **Logistic Regression** – a supervised machine learning model trained on the dataset.
+## Good to know
 
-### Key Features
-- Real-time tweet collection and preprocessing.  
-- Implementation of two sentiment analysis methods (VADER & Logistic Regression).  
-- **Comparison of both approaches** using multiple evaluation metrics (accuracy, precision, recall, F1-score, etc.).  
-- Visualization of results to highlight strengths and weaknesses of each method.  
+- The live part is a **simulation** from a file. Access to the Twitter API was closed to the project.
+- The notebook contains the cleaning, VADER and the simulation. The logistic regression is described in the report.
 
-### Objective
-The project aims to identify which method performs better under different conditions, and provide insights into the trade-offs between **rule-based sentiment analysis** and **machine learning-based sentiment analysis**.
+Report: [`RapportProjetSentiment.pdf`](RapportProjetSentiment.pdf). Notebook: `Sentiment_Analysis_Spark_v2.ipynb`.
 
-
+Individual project, data mining course, University of Rijeka (Croatia), 2024-2025.
